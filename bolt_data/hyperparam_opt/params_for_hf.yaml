@@ -1,0 +1,69 @@
+# x to [1e-3, 1e-6]
+params:
+  - name: "learning_rate"
+    type: "float"
+    op: 
+      op_name: "linear"
+      min: 1e-6
+      max: 1e-3
+
+  # 2**x, max inclusive
+  - name: "per_device_train_batch_size"
+    type: "integers"
+    min: 2
+    # max: 5
+    max: 4
+    op: 
+      op_name: "power_of_two"
+
+  # 2**x, max inclusive
+  - name: "lora_r"
+    type: "integers"
+    min: 2
+    max: 5
+    op: 
+      op_name: "power_of_two"
+
+  # 2**x, max inclusive
+  - name: "lora_alpha"
+    type: "integers"
+    min: 2
+    max: 5
+    op: 
+      op_name: "power_of_two"
+
+  # 2**x, max inclusive
+  - name: "lora_dropout"
+    type: "float"
+    op: 
+      op_name: "linear"
+      min: 0
+      max: 0.1
+
+  - name: "lora_layers"
+    type: "integers"
+    min: 1
+    max: 30
+
+  - name: "lora_target_modules"
+    type: "choice"
+    options: 
+      - "q_proj,v_proj"  # attention (qv)
+      - "q_proj,v_proj,k_proj,o_proj"  # attention (qvko)
+      - "gate_proj,up_proj,down_proj"  # mlp
+      - "all-linear"  # mlp and attention
+
+out_params:
+  # - name: total_flos
+  #   type: float
+  #   op:
+  #     op_name: log
+  - name: num_input_tokens_seen
+    type: float
+    op:
+      op_name: linear
+      min: 1e5
+      max: 9.1e6
+
+    # op:
+    #   op_name: log

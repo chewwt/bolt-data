@@ -1,0 +1,23 @@
+# x to [1e-3, 1e-6]
+
+params:
+
+  # data mixture for 0 to 5M tokens
+  - name: "if_prop1"
+    type: "float"
+
+  - name: "math_prop1"
+    type: "float"
+
+  - name: "code_prop1"
+    type: "float"
+
+  # data mixture for 5M to 10M tokens
+  - name: "if_prop2"
+    type: "float"
+
+  - name: "math_prop2"
+    type: "float"
+
+  - name: "code_prop2"
+    type: "float"
